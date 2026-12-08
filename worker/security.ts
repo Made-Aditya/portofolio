@@ -1,9 +1,11 @@
-export interface Env {
+export interface OptionalBindings {
   PORTFOLIO_KV?: KVNamespace;
   PORTFOLIO_MEDIA?: R2Bucket;
   ADMIN_SECRET?: string;
   ADMIN_TOTP_SECRET?: string;
 }
+
+export type WorkerEnv = Env & OptionalBindings;
 
 const SESSION_COOKIE_NAME = 'desk_session';
 const SESSION_TTL_SECONDS = 60 * 60 * 8; // 8 hours
@@ -28,10 +30,7 @@ export async function timingSafeEqualStrings(
     crypto.subtle.digest('SHA-256', encoder.encode(provided)),
     crypto.subtle.digest('SHA-256', encoder.encode(expected)),
   ]);
-  const subtle = crypto.subtle as SubtleCrypto & {
-    timingSafeEqual(a: BufferSource, b: BufferSource): boolean;
-  };
-  return subtle.timingSafeEqual(providedHash, expectedHash);
+  return crypto.subtle.timingSafeEqual(providedHash, expectedHash);
 }
 
 async function hmacSha256Hex(secret: string, message: string): Promise<string> {
@@ -138,7 +137,7 @@ export function clearAdminSessionCookie(isHttps: boolean): string {
 
 export async function verifyAdminSession(
   request: Request,
-  env: Env
+  env: WorkerEnv
 ): Promise<boolean> {
   if (!env.ADMIN_SECRET) return false;
   const cookieHeader = request.headers.get('Cookie') ?? '';
@@ -159,10 +158,6 @@ export async function verifyAdminSession(
   return timingSafeEqualStrings(providedSig, expectedSig);
 }
 
-/**
- * Server-side rich-text sanitizer: strips all tags except <b>, <i>, <u>, <br>,
- * and <span data-font="editorial|sans|display|mono|pixel|handwritten">.
- */
 export function sanitizeServerRichHtml(input: string): string {
   const allowedFonts = new Set([
     'editorial',
@@ -222,7 +217,11 @@ export function deepSanitizePortfolioJson(value: unknown, depth = 0): unknown {
   return null;
 }
 
-export function jsonNoStore(body: unknown, status = 200, extraHeaders?: HeadersInit): Response {
+export function jsonNoStore(
+  body: unknown,
+  status = 200,
+  extraHeaders?: HeadersInit
+): Response {
   const headers = new Headers(extraHeaders);
   headers.set('Content-Type', 'application/json; charset=utf-8');
   headers.set('Cache-Control', 'no-store');

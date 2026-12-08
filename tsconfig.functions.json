@@ -5,7 +5,6 @@
     "lib": ["ES2022"],
     "module": "ESNext",
     "moduleResolution": "bundler",
-    "types": ["@cloudflare/workers-types"],
     "verbatimModuleSyntax": true,
     "skipLibCheck": true,
     "noEmit": true,
@@ -13,5 +12,5 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true
   },
-  "include": ["functions"]
+  "include": ["worker", "worker-configuration.d.ts"]
 }

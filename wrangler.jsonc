@@ -1,0 +1,30 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "portofolio-for-fun",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-08",
+  "compatibility_flags": ["nodejs_compat"],
+  "keep_vars": true,
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.1
+    }
+  }
+  // Optional: once you create a free KV namespace in Cloudflare Dashboard -> Storage & Databases -> KV,
+  // paste its ID below (or bind PORTFOLIO_KV in your Worker's Settings -> Bindings):
+  // "kv_namespaces": [
+  //   { "binding": "PORTFOLIO_KV", "id": "<YOUR_KV_NAMESPACE_ID>" }
+  // ]
+}

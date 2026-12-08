@@ -21,17 +21,16 @@ pnpm build      # Build production static bundle to dist/
 pnpm verify     # Full verification gate (typecheck + lint + build)
 ```
 
-## Deploying Free on Cloudflare Pages
+## Deploying Free on Cloudflare (`portofolio-for-fun`)
 
-1. Push this repository to **GitHub**.
-2. In [Cloudflare Dashboard](https://dash.cloudflare.com/) → **Compute (Workers & Pages)** → **Create** → **Pages** → **Connect to Git**:
-   - **Framework preset:** `Vite`
+1. Push this repository to **GitHub** (`Made-Aditya/portofolio_for_fun`).
+2. In [Cloudflare Dashboard](https://dash.cloudflare.com/) → **Compute (Workers & Pages)** → your **`portofolio-for-fun`** project (**Workers Builds**):
    - **Build command:** `pnpm build`
-   - **Build output directory:** `dist`
-   - **Environment variables:**
-     - `NODE_VERSION` = `22`
-     - `ADMIN_SECRET` = *(your secret passphrase for `/desk-control`)*
-     - *(Optional)* `ADMIN_TOTP_SECRET` = *(Base32 TOTP secret if enabling 6-digit phone codes)*
-3. To save `/desk-control` edits live for all visitors:
+   - **Deploy command:** `npx wrangler deploy`
+   - Static SPA assets (`dist/`) and `/api/*` Admin Studio routes are configured automatically via `wrangler.jsonc` and `worker/index.ts`.
+3. Under your Worker's **Settings → Variables and Secrets**, add a Secret:
+   - `ADMIN_SECRET` = *(your secret passphrase for `/desk-control`)*
+   - *(Optional)* `ADMIN_TOTP_SECRET` = *(Base32 TOTP secret if enabling 6-digit phone codes)*
+4. To save `/desk-control` edits live for all visitors:
    - Create a free KV namespace in **Storage & Databases → KV** named `PORTFOLIO_KV`.
-   - Bind it in your **Pages project → Settings → Bindings** under variable name `PORTFOLIO_KV` (and optionally bind an R2 bucket as `PORTFOLIO_MEDIA`).
+   - Copy its Namespace ID into the `kv_namespaces` block in `wrangler.jsonc` (or bind it under variable name `PORTFOLIO_KV`).

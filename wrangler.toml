@@ -1,9 +1,0 @@
-# Cloudflare Pages local development & bindings reference
-# In Cloudflare Dashboard -> Workers & Pages -> Your Pages Project -> Settings -> Bindings:
-# 1. KV Namespace binding: Variable name = PORTFOLIO_KV
-# 2. (Optional) R2 Bucket binding: Variable name = PORTFOLIO_MEDIA
-# 3. Environment Secret: ADMIN_SECRET (and optional ADMIN_TOTP_SECRET)
-
-name = "dual-mode-pixel-portfolio"
-pages_build_output_dir = "dist"
-compatibility_date = "2026-12-06"
