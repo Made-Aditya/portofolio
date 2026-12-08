@@ -1,0 +1,131 @@
+@property --bg-canvas {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #f5e6cb;
+}
+
+@property --bg-canvas-alt {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #ead5b0;
+}
+
+@property --ink-primary {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #221712;
+}
+
+@property --ink-secondary {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #543e32;
+}
+
+@property --accent-primary {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #e04d36;
+}
+
+@property --accent-on-primary {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #fff9f2;
+}
+
+@property --accent-secondary {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #1d5ce5;
+}
+
+@property --accent-tertiary {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #15857a;
+}
+
+:root {
+  /* Curated Font Families */
+  --font-editorial: 'Fraunces', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-display-geo: 'Space Grotesk', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-pixel: 'Pixelify Sans', ui-monospace, monospace;
+  --font-handwritten: 'Caveat', cursive;
+
+  /* Synchronized Morph Timing */
+  --morph-duration: 760ms;
+  --morph-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --modal-scrim: rgba(5, 10, 20, 0.68);
+}
+
+:root,
+html[data-mode='creative'] {
+  --bg-canvas: #f5e6cb;
+  --bg-canvas-alt: #ead4ae;
+  --ink-primary: #221712;
+  --ink-secondary: #543e32;
+  --ink-muted: #755949;
+  --accent-primary: #e04d36;
+  --accent-on-primary: #fff9f2;
+  --accent-secondary: #1d5ce5;
+  --accent-tertiary: #15857a;
+  --accent-highlight: #e59a18;
+
+  --glass-bg: rgba(255, 250, 241, 0.74);
+  --glass-bg-strong: rgba(255, 251, 244, 0.9);
+  --glass-border: rgba(34, 23, 18, 0.16);
+  --glass-highlight: rgba(255, 255, 255, 0.65);
+  --glass-shadow: 0 20px 48px -16px rgba(68, 41, 18, 0.16),
+    0 2px 0 0 rgba(34, 23, 18, 0.08);
+
+  --tag-bg: rgba(224, 77, 54, 0.11);
+  --tag-border: rgba(224, 77, 54, 0.28);
+  --tag-ink: #9e2b19;
+
+  --surface-radius: 1.35rem;
+  --pill-radius: 9999px;
+  --font-heading-active: var(--font-editorial);
+  --font-body-active: var(--font-sans);
+  --focus-ring: #1d5ce5;
+  color-scheme: light;
+}
+
+html[data-mode='it'] {
+  --bg-canvas: #070c18;
+  --bg-canvas-alt: #0d162b;
+  --ink-primary: #eaf2ff;
+  --ink-secondary: #9bb0d1;
+  --ink-muted: #6f86ab;
+  --accent-primary: #38bdf8;
+  --accent-on-primary: #061121;
+  --accent-secondary: #6366f1;
+  --accent-tertiary: #22d3ee;
+  --accent-highlight: #818cf8;
+
+  --glass-bg: rgba(10, 18, 35, 0.76);
+  --glass-bg-strong: rgba(9, 16, 32, 0.92);
+  --glass-border: rgba(96, 165, 250, 0.24);
+  --glass-highlight: rgba(125, 211, 252, 0.14);
+  --glass-shadow: 0 24px 56px -16px rgba(2, 6, 18, 0.72),
+    0 0 0 1px rgba(56, 189, 248, 0.08);
+
+  --tag-bg: rgba(56, 189, 248, 0.12);
+  --tag-border: rgba(56, 189, 248, 0.3);
+  --tag-ink: #7dd3fc;
+
+  --surface-radius: 0.95rem;
+  --pill-radius: 0.65rem;
+  --font-heading-active: var(--font-display-geo);
+  --font-body-active: var(--font-sans);
+  --focus-ring: #38bdf8;
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --morph-duration: 120ms;
+  }
+}

@@ -1,0 +1,169 @@
+@import 'tailwindcss';
+@import './styles/tokens.css';
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: var(--font-body-active);
+    transition:
+      --bg-canvas var(--morph-duration) var(--morph-ease),
+      --bg-canvas-alt var(--morph-duration) var(--morph-ease),
+      --ink-primary var(--morph-duration) var(--morph-ease),
+      --ink-secondary var(--morph-duration) var(--morph-ease),
+      --accent-primary var(--morph-duration) var(--morph-ease),
+      --accent-secondary var(--morph-duration) var(--morph-ease),
+      background-color var(--morph-duration) var(--morph-ease),
+      color var(--morph-duration) var(--morph-ease);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 3px;
+  }
+}
+
+.heading-theme {
+  font-family: var(--font-heading-active);
+  letter-spacing: -0.02em;
+}
+
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    inset 0 1px 0 0 var(--glass-highlight),
+    var(--glass-shadow);
+  border-radius: var(--surface-radius);
+  transition:
+    background-color var(--morph-duration) var(--morph-ease),
+    border-color var(--morph-duration) var(--morph-ease),
+    border-radius var(--morph-duration) var(--morph-ease),
+    box-shadow var(--morph-duration) var(--morph-ease),
+    transform 240ms ease;
+}
+
+.glass-panel-strong {
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    inset 0 1px 0 0 var(--glass-highlight),
+    var(--glass-shadow);
+  border-radius: var(--surface-radius);
+  transition:
+    background-color var(--morph-duration) var(--morph-ease),
+    border-color var(--morph-duration) var(--morph-ease),
+    border-radius var(--morph-duration) var(--morph-ease),
+    box-shadow var(--morph-duration) var(--morph-ease);
+}
+
+.btn-primary-morph {
+  background-color: var(--accent-primary);
+  color: var(--accent-on-primary);
+  border-radius: var(--pill-radius);
+  border: 1px solid transparent;
+  transition:
+    background-color var(--morph-duration) var(--morph-ease),
+    color var(--morph-duration) var(--morph-ease),
+    border-radius var(--morph-duration) var(--morph-ease),
+    transform 180ms ease,
+    filter 180ms ease;
+}
+
+.btn-primary-morph:hover {
+  filter: brightness(1.07);
+  transform: translateY(-1px);
+}
+
+.btn-secondary-morph {
+  background: var(--glass-bg);
+  color: var(--ink-primary);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--pill-radius);
+  backdrop-filter: blur(12px);
+  transition:
+    background-color var(--morph-duration) var(--morph-ease),
+    color var(--morph-duration) var(--morph-ease),
+    border-color var(--morph-duration) var(--morph-ease),
+    border-radius var(--morph-duration) var(--morph-ease),
+    transform 180ms ease;
+}
+
+.btn-secondary-morph:hover {
+  border-color: var(--accent-primary);
+  transform: translateY(-1px);
+}
+
+.tag-chip {
+  background-color: var(--tag-bg);
+  border: 1px solid var(--tag-border);
+  color: var(--tag-ink);
+  border-radius: var(--pill-radius);
+  transition:
+    background-color var(--morph-duration) var(--morph-ease),
+    border-color var(--morph-duration) var(--morph-ease),
+    color var(--morph-duration) var(--morph-ease),
+    border-radius var(--morph-duration) var(--morph-ease);
+}
+
+/* Tactile Creative brush underline vs IT precision glow accent */
+html[data-mode='creative'] .mode-signature-bar {
+  background: linear-gradient(
+    90deg,
+    var(--accent-primary) 0%,
+    var(--accent-highlight) 52%,
+    var(--accent-secondary) 100%
+  );
+  border-radius: 999px;
+}
+
+html[data-mode='it'] .mode-signature-bar {
+  background: linear-gradient(
+    90deg,
+    var(--accent-primary) 0%,
+    var(--accent-secondary) 65%,
+    var(--accent-tertiary) 100%
+  );
+  border-radius: 2px;
+}
+
+/* Subtle background atmosphere wash behind the 3D scene */
+.atmosphere-backdrop {
+  background:
+    radial-gradient(
+      circle at 72% 34%,
+      color-mix(in srgb, var(--accent-primary) 15%, transparent),
+      transparent 52%
+    ),
+    radial-gradient(
+      circle at 22% 76%,
+      color-mix(in srgb, var(--accent-secondary) 13%, transparent),
+      transparent 54%
+    ),
+    linear-gradient(180deg, var(--bg-canvas) 0%, var(--bg-canvas-alt) 100%);
+  transition: background var(--morph-duration) var(--morph-ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .btn-primary-morph:hover,
+  .btn-secondary-morph:hover {
+    transform: none;
+  }
+}
