@@ -228,3 +228,4 @@ export function jsonNoStore(
   headers.set('X-Robots-Tag', 'noindex, nofollow');
   return new Response(JSON.stringify(body), { status, headers });
 }
+
