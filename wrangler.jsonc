@@ -32,6 +32,4 @@
       }
     ]
   }
-  // Optional: once you create a free KV namespace in Cloudflare Dashboard -> Storage & Databases -> KV,
-  // paste its ID below (or bind PORTFOLIO_KV in your Worker's Settings -> Bindings):
 }
