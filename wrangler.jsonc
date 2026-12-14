@@ -25,12 +25,13 @@
       "enabled": true,
       "head_sampling_rate": 0.1
     }
-  },
-  // Top-level (outside "observability") — uncomment and paste your real Cloudflare KV Namespace ID when ready:
+  }
+  // Paste your 32-character Cloudflare KV Namespace ID below (from Cloudflare -> Storage & Databases -> Workers KV), NOT your ADMIN_SECRET password:
+  ,
   "kv_namespaces": [
     {
       "binding": "PORTFOLIO_KV",
-      "id": "EJkdUSoeK1212121"
+      "id": "ff8a7ceb04364f3bb20586491a744b78"
     }
   ]
 }
