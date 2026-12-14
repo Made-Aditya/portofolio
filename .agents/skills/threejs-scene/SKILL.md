@@ -31,7 +31,7 @@ The hero 3D scene is a stylized **3D pixel / voxel game diorama** viewed from an
   morphRef.current = THREE.MathUtils.damp(morphRef.current, target, 3.5, clampedDelta);
   ```
 - Synchronize from `morphRef.current`:
-  - **Lighting & Skybox/Fog:** Warm golden-cream studio light (`#F5E6CB` bounce + sunny key light) smoothly `Color.lerp`ing into nocturnal blue-black shadow (`#070B14`) with electric cyan/indigo screen rim-lights.
+  - **Lighting & Skybox/Fog:** Bright gallery-white daylight (`#FAFBF7` + soft emerald-mint fill + vibrant poster desk accents) smoothly `Color.lerp`ing into nocturnal blue-black shadow (`#070C18`) with electric cyan/indigo screen rim-lights.
   - **Prop & Character Details:** Subtle posture/head tilt, voxel prop transitions (e.g., scale/flip between creative tools and tech gear), and screen cross-wipe/pixel-dissolve effect.
   - **Camera & Pointer Feel:** Subtle over-the-shoulder parallax reacting to cursor movement and scroll depth without ever exposing unfinished back-faces.
 

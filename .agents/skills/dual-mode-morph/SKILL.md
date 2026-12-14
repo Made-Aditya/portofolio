@@ -25,8 +25,8 @@ Switching between **Creative Design** (`creative`) and **IT** (`it`) is the sign
 When the user clicks the mode switcher, orchestrate one cohesive transition (~650–900ms, expressive ease-out curve) across four layers simultaneously:
 
 1. **Color, Glass & Surface Atmosphere (`src/styles/tokens.css`)**
-   - `creative`: Warm sunlit `#F5E6CB` studio base, vibrant pen/brush pigment accents, warm frosted glassmorphism.
-   - `it`: Deep blue-black nocturnal base (`#070B14`–`#0D1526`), electric cyan/indigo coding accents, sleek dark smoked glassmorphism.
+   - `creative`: Bright gallery white `#FAFBF7` base, vibrant studio green + electric blue/pink/amber zine accents, eclectic multi-font headlines, airy frosted white glassmorphism.
+   - `it`: Deep blue-black nocturnal base (`#070C18`–`#0D162B`), electric cyan/indigo coding accents, sleek dark smoked glassmorphism.
    - Register key color/alpha variables with CSS `@property` (or smooth CSS transitions) so glass cards, borders, glows, and backgrounds *morph* fluidly rather than snapping.
 2. **Typography & Mood Feel**
    - Shift default theme font variables (`--font-display`, `--font-accent`) between expressive Creative warmth and crisp IT technical precision—while respecting any per-text explicit font override set by the Admin in `PortfolioDocument`.

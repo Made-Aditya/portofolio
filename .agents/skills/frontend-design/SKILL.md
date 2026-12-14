@@ -13,10 +13,10 @@ Approach this as the design lead crafting a signature dual-identity portfolio wh
 
 ## Locked Visual Direction (Client Brief)
 
-### 1. Creative Design Mode (`creative`) — Light, Warm & Vibrant Studio
-- **Base Atmosphere:** Anchored around warm parchment/cream **`#F5E6CB`** (`--bg-canvas`) with soft sunlit ivory/warm-glass elevated surfaces.
-- **Vibrant Accents:** Pair `#F5E6CB` with lively, cheerful studio pigments—e.g., vibrant coral-vermilion, cobalt/cerulean ink, sunny marigold, and crisp teal—used with discipline so the warmth stays inviting and body text remains dark, rich espresso/ink (`≥ 4.5:1` WCAG AA contrast).
-- **Tactile Art Cues:** Subtle pen-stroke, brush-wash, or sketched frame accents, expressive display typography, and warm frosted glass panels (`backdrop-filter: blur(...)` with warm translucent borders).
+### 1. Creative Design Mode (`creative`) — Bright Gallery White, Vibrant Green & Eclectic Multi-Font Zine
+- **Base Atmosphere:** Crisp luminous gallery white (**`#FAFBF7`** with soft sage-mint depth **`#EEF5EA`**) and airy frosted white glass surfaces (`rgba(255, 255, 255, 0.80)`) so vibrant colors and bold typography leap off the page.
+- **Vibrant Accents:** Electric studio green (**`#16C768`** button fills with deep `#062113` ink; `#0A7A44` WCAG AA text accent) paired with playful Behance-zine color pops in electric cobalt (`#2563EB`), hot pink (`#EC4899`), and sunny amber (`#F59E0B`), plus starburst/flower section markers and hairline editorial rules.
+- **Eclectic Multi-Font Headlines:** Mix contrasting curated typefaces (`Archivo Black`, `Syne`, `Bricolage Grotesque`, italic `Instrument Serif`, `Pixelify Sans`, `Caveat`) across Creative headlines via sanitized `<span data-font="..." data-accent="...">` spans so every single word remains live-editable in Admin Studio.
 
 ### 2. IT Mode (`it`) — Deep Blue-Black Nocturnal Engineering
 - **Base Atmosphere:** Deep midnight blue-black (**`#070B14`** to **`#0D1526`**) rather than flat neutral grey or pure `#000000`—evoking a calm late-night multi-monitor coding sanctuary illuminated by screen glow.

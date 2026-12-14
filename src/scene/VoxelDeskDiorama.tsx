@@ -5,20 +5,21 @@ import { useModeStore } from '../store/useModeStore';
 import { createScreenBuffers, renderScreensFrame } from './screenRenderer';
 
 // Module-scoped reusable objects — strictly ZERO allocations inside useFrame!
-const COLOR_BG_CREATIVE = new THREE.Color('#F5E6CB');
+const COLOR_BG_CREATIVE = new THREE.Color('#FAFBF7');
 const COLOR_BG_IT = new THREE.Color('#070C18');
-const COLOR_DESK_CREATIVE = new THREE.Color('#D79F68');
+const COLOR_DESK_CREATIVE = new THREE.Color('#F2EFE9');
 const COLOR_DESK_IT = new THREE.Color('#162138');
-const COLOR_SHIRT_CREATIVE = new THREE.Color('#E04D36');
+const COLOR_SHIRT_CREATIVE = new THREE.Color('#14B866');
 const COLOR_SHIRT_IT = new THREE.Color('#1E293B');
-const COLOR_ACCENT_CREATIVE = new THREE.Color('#1D5CE5');
+const COLOR_ACCENT_CREATIVE = new THREE.Color('#2563EB');
 const COLOR_ACCENT_IT = new THREE.Color('#38BDF8');
-const COLOR_KEYLIGHT_CREATIVE = new THREE.Color('#FFF3DA');
+const COLOR_KEYLIGHT_CREATIVE = new THREE.Color('#FFFFFF');
 const COLOR_KEYLIGHT_IT = new THREE.Color('#38BDF8');
-const COLOR_FILL_CREATIVE = new THREE.Color('#F5C98E');
+const COLOR_FILL_CREATIVE = new THREE.Color('#D8F5E3');
 const COLOR_FILL_IT = new THREE.Color('#4F46E5');
-const COLOR_PARTICLE_CREATIVE = new THREE.Color('#E59A18');
+const COLOR_PARTICLE_CREATIVE = new THREE.Color('#16C768');
 const COLOR_PARTICLE_IT = new THREE.Color('#38BDF8');
+const COLOR_FLOOR_CREATIVE = new THREE.Color('#EAF3E6');
 
 const TMP_COLOR = new THREE.Color();
 const TMP_MATRIX = new THREE.Matrix4();
@@ -108,10 +109,10 @@ export function VoxelDeskDiorama({ reducedMotion }: VoxelDeskDioramaProps) {
         for (let x = 0; x < 16; x++) {
           const edge = x === 0 || y === 0 || x === 15 || y === 15;
           rCtx.fillStyle = edge
-            ? '#9A7B5C'
+            ? '#88C4A0'
             : (x + y) % 2 === 0
-              ? '#D6C2A5'
-              : '#CBB393';
+              ? '#EEF5EC'
+              : '#E2EFE0';
           rCtx.fillRect(x, y, 1, 1);
         }
       }
@@ -188,7 +189,7 @@ export function VoxelDeskDiorama({ reducedMotion }: VoxelDeskDioramaProps) {
     shirtMaterial.color.copy(COLOR_SHIRT_CREATIVE).lerp(COLOR_SHIRT_IT, m);
     earcupMaterial.color.copy(COLOR_ACCENT_CREATIVE).lerp(COLOR_ACCENT_IT, m);
     if (floorMatRef.current) {
-      TMP_COLOR.set('#EFE0C4').lerp(COLOR_BG_IT, m * 0.85);
+      TMP_COLOR.copy(COLOR_FLOOR_CREATIVE).lerp(COLOR_BG_IT, m * 0.85);
       floorMatRef.current.color.copy(TMP_COLOR);
     }
 
@@ -429,34 +430,34 @@ export function VoxelDeskDiorama({ reducedMotion }: VoxelDeskDioramaProps) {
           <group position={[-1.08, 0.04, -0.5]}>
             <mesh position={[0, 0, 0]}>
               <boxGeometry args={[0.18, 0.22, 0.18]} />
-              <meshStandardMaterial color="#FFF6E5" roughness={0.6} />
+              <meshStandardMaterial color="#FFFFFF" roughness={0.5} />
             </mesh>
             <mesh position={[-0.03, 0.18, 0]} rotation={[0, 0, 0.16]}>
               <boxGeometry args={[0.03, 0.24, 0.03]} />
-              <meshStandardMaterial color="#E04D36" />
+              <meshStandardMaterial color="#16C768" />
             </mesh>
             <mesh position={[0.03, 0.2, 0.02]} rotation={[0.1, 0, -0.14]}>
               <boxGeometry args={[0.03, 0.26, 0.03]} />
-              <meshStandardMaterial color="#1D5CE5" />
+              <meshStandardMaterial color="#2563EB" />
             </mesh>
             <mesh position={[0, 0.17, -0.03]} rotation={[-0.12, 0, 0.05]}>
               <boxGeometry args={[0.03, 0.22, 0.03]} />
-              <meshStandardMaterial color="#E59A18" />
+              <meshStandardMaterial color="#EC4899" />
             </mesh>
           </group>
           {/* Open Sketchbook */}
           <group position={[-1.02, -0.045, -0.06]} rotation={[0, 0.24, 0]}>
             <mesh>
               <boxGeometry args={[0.44, 0.04, 0.34]} />
-              <meshStandardMaterial color="#FFFDF7" roughness={0.85} />
+              <meshStandardMaterial color="#FFFFFF" roughness={0.85} />
             </mesh>
             <mesh position={[-0.09, 0.024, 0]}>
               <boxGeometry args={[0.14, 0.008, 0.22]} />
-              <meshStandardMaterial color="#E04D36" />
+              <meshStandardMaterial color="#16C768" />
             </mesh>
             <mesh position={[0.1, 0.024, 0.03]}>
               <boxGeometry args={[0.14, 0.008, 0.16]} />
-              <meshStandardMaterial color="#15857A" />
+              <meshStandardMaterial color="#F59E0B" />
             </mesh>
           </group>
         </group>

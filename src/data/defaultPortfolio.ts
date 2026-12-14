@@ -2,28 +2,32 @@ import { type PortfolioDocument, rich } from '../types/portfolio';
 import { ARTWORK_PRESETS } from '../utils/artworkPresets';
 
 export const DEFAULT_PORTFOLIO: PortfolioDocument = {
-  version: 1,
-  updatedAt: '2026-12-06T00:00:00.000Z',
+  version: 2,
+  updatedAt: '2026-12-14T00:00:00.000Z',
   shared: {
-    brandName: rich('<b>Alex</b> Studio / Lab'),
+    brandName: rich(
+      '<span data-font="poster">P</span><span data-font="instrument"><i>O</i></span><span data-font="syne">RT</span><span data-font="pixel" data-accent="green">FO</span><span data-font="bricolage"><b>LIO</b></span>'
+    ),
     brandRole: rich('Creative Designer &amp; IT Engineer'),
-    navWorkLabel: rich('Selected Work'),
-    navSkillsLabel: rich('Capabilities'),
+    navWorkLabel: rich('Works'),
+    navSkillsLabel: rich('Toolkit'),
     navAboutLabel: rich('Story'),
     navContactLabel: rich('Contact'),
     creativeModeLabel: rich('Creative Design'),
     itModeLabel: rich('IT &amp; Systems'),
     switcherHint: rich('Morph Theme &amp; Desk'),
     modalCloseLabel: rich('Close Preview'),
-    contactEyebrow: rich('Open for Roles &amp; Collaborations', 'pixel'),
-    contactHeading: rich('Let’s build something <i>memorable</i> and dependable.'),
+    contactEyebrow: rich('OPEN FOR ROLES &amp; COLLABORATIONS', 'pixel'),
+    contactHeading: rich(
+      '<span data-font="poster">THANK</span> <span data-font="instrument" data-accent="green"><i>you!</i></span> <span data-font="bricolage">Let’s build something</span> <span data-font="syne" data-accent="blue">MEMORABLE.</span>'
+    ),
     contactSubtitle: rich(
-      'Whether you need art-directed visual storytelling or resilient IT systems and full-stack tooling, reach out directly.'
+      'Whether you need bold graphic direction and motion craft or resilient IT systems and full-stack software, reach out directly.'
     ),
     emailButtonLabel: rich('<b>Send an Email</b>'),
     emailAddress: 'hello@yourdomain.com',
     githubLabel: rich('GitHub'),
-    githubUrl: 'https://github.com',
+    githubUrl: 'https://github.com/Made-Aditya',
     linkedinLabel: rich('LinkedIn'),
     linkedinUrl: 'https://linkedin.com',
     footerNote: rich(
@@ -35,42 +39,53 @@ export const DEFAULT_PORTFOLIO: PortfolioDocument = {
   },
   modes: {
     creative: {
-      badge: rich('STUDIO MODE // PEN, BRUSH &amp; MOTION', 'pixel'),
+      badge: rich('CREATIVE MODE // TYPE, COLOR &amp; MOTION', 'pixel'),
       heroTitle: rich(
-        'Shaping <b>vibrant visual worlds</b>, tactile brand stories, and playful 3D craft.'
+        '<span data-font="poster">SHAPING</span> <span data-font="instrument" data-accent="green"><i>vibrant</i></span> <span data-font="syne">VISUAL</span> <span data-font="pixel" data-accent="blue">WORLDS</span> <span data-font="editorial">&amp;</span> <span data-font="handwritten" data-accent="pink">playful</span> <span data-font="bricolage"><b>3D craft.</b></span>'
       ),
       heroSubtitle: rich(
-        'I design expressive identities, digital illustrations, and interactive experiences that feel handcrafted—never pulled off an assembly line.'
+        'I design expressive <b>posters</b>, social visual campaigns, motion graphics, and tactile interactive identities driven by eclectic typography and bold color.'
       ),
-      primaryCtaLabel: rich('<b>Explore Creative Work</b>'),
+      primaryCtaLabel: rich('<b>Explore Creative Works</b>'),
       secondaryCtaLabel: rich('Get in Touch'),
-      sceneCaption: rich('On the desk: Painting keyframes &amp; studio palette', 'handwritten'),
-      projectsEyebrow: rich('Curated Studio Archive', 'handwritten'),
-      projectsHeading: rich('Visual Direction, Illustration &amp; Interactive Art'),
+      sceneCaption: rich(
+        'On the desk: Laying out vibrant type posters &amp; color swatches',
+        'handwritten'
+      ),
+      projectsEyebrow: rich('CONTENTS // SELECTED VISUAL ARCHIVE', 'pixel'),
+      projectsHeading: rich(
+        '<span data-font="poster">POSTERS</span><span data-font="instrument" data-accent="green"><i>,</i></span> <span data-font="syne">SOCIAL</span> <span data-font="pixel" data-accent="pink">VISUALS</span> <span data-font="editorial">&amp;</span> <span data-font="bricolage" data-accent="blue"><b>INTERACTIVE ART</b></span>'
+      ),
       projectsIntro: rich(
-        'Selected design commissions, illustrated campaigns, and tactile web moments built with bold color and clear narrative.'
+        'A vibrant mix of poster design, kinetic brand systems, 3D voxel worlds, and editorial experiments crafted on crisp light canvases.'
       ),
       projectsEmptyMessage: rich(
         'No creative projects published yet. Open Admin Studio to add your first piece.'
       ),
-      inspectButtonLabel: rich('View Artwork &amp; Notes'),
+      inspectButtonLabel: rich('Inspect Artwork'),
       projects: [
         {
           id: 'creative-1',
-          title: rich('Sunlit Risograph Festival Identity'),
-          category: rich('Brand Identity &amp; Illustration'),
+          title: rich(
+            '<span data-font="syne">Electric</span> <span data-font="instrument" data-accent="green"><i>Botanica</i></span> Poster Series'
+          ),
+          category: rich('Posters &amp; Graphic Direction'),
           year: rich('2026', 'mono'),
           summary: rich(
-            'Hand-inked poster series, vibrant pigment system, and animated stage bumpers for an independent arts week.'
+            'High-energy print posters pairing oversized mixed letterforms, vibrant emerald ink, and crisp gallery-white framing.'
           ),
           detailBody: rich(
-            'Built from physical brush studies scanned into layered digital plates. Paired warm parchment stock with vermilion, cobalt, and marigold inks across wayfinding, merch, and motion reels.'
+            'Designed a full festival visual suite spanning street posters, animated stage loops, and social tiles—combining condensed grotesque headlines, editorial italics, and electric green &amp; cobalt color bursts.'
           ),
           image: {
             src: ARTWORK_PRESETS.creativeEditorial,
-            alt: 'Sunlit Risograph Festival Identity artwork preview',
+            alt: 'Electric Botanica vibrant poster series preview',
           },
-          tags: [rich('Art Direction'), rich('Brush &amp; Ink'), rich('Motion Kit')],
+          tags: [
+            rich('Posters', 'syne'),
+            rich('Mixed Type', 'pixel'),
+            rich('Art Direction'),
+          ],
           primaryLinkLabel: rich('Case Study'),
           primaryLinkUrl: '#contact',
           secondaryLinkLabel: rich('Process Reel'),
@@ -78,20 +93,26 @@ export const DEFAULT_PORTFOLIO: PortfolioDocument = {
         },
         {
           id: 'creative-2',
-          title: rich('Voxel Toybox Interactive Showcase'),
-          category: rich('3D Pixel Art &amp; WebGL'),
+          title: rich(
+            '<span data-font="pixel" data-accent="blue">VOXEL</span> <span data-font="poster">TOYBOX</span> Interactive World'
+          ),
+          category: rich('3D Pixel Art &amp; Motion'),
           year: rich('2026', 'mono'),
           summary: rich(
-            'Playful isometric 3D pixel dioramas and custom tactile UI icons crafted for an indie game collective.'
+            'Playful isometric 3D pixel dioramas, kinetic UI badges, and vibrant character kits built for interactive web showcases.'
           ),
           detailBody: rich(
-            'Designed every prop on a strict pixel grid with hand-painted stepped lighting palettes so scenes run smoothly on mobile browsers while feeling like a collectible diorama.'
+            'Built every prop on a strict voxel grid with crisp pixel textures and cheerful studio lighting so interactive scenes run smoothly at 60fps on desktop and mobile.'
           ),
           image: {
             src: ARTWORK_PRESETS.creativePixelWorld,
             alt: 'Voxel Toybox 3D pixel diorama preview',
           },
-          tags: [rich('3D Pixel Art'), rich('Three.js'), rich('UI Craft')],
+          tags: [
+            rich('3D Pixel', 'pixel'),
+            rich('Three.js', 'mono'),
+            rich('Motion'),
+          ],
           primaryLinkLabel: rich('Interactive Demo'),
           primaryLinkUrl: '#contact',
           secondaryLinkLabel: rich('Sprite Sheet'),
@@ -99,63 +120,76 @@ export const DEFAULT_PORTFOLIO: PortfolioDocument = {
         },
         {
           id: 'creative-3',
-          title: rich('Atelier Botanica Packaging &amp; Editorial'),
-          category: rich('Editorial &amp; Packaging'),
+          title: rich(
+            '<span data-font="bricolage">Chroma</span> <span data-font="handwritten" data-accent="pink">Social &amp; Brand</span> Campaign'
+          ),
+          category: rich('Social Media &amp; Web Design'),
           year: rich('2025', 'mono'),
           summary: rich(
-            'Expressive calligraphic strokes, custom serif typography, and tactile unboxing sleeves for a small-batch studio.'
+            'Vibrant social media templates, playful brush strokes, and clean multi-font web layouts designed to stop the scroll.'
           ),
           detailBody: rich(
-            'Combined loose pen gestures with disciplined typographic grids so every label reads effortlessly from across the shelf while rewarding close inspection.'
+            'Created a modular visual toolkit blending expressive script accents, neon-emerald stickers, and bright white breathing space across Instagram carousels, merch drops, and landing pages.'
           ),
           image: {
             src: ARTWORK_PRESETS.creativeBrushIdentity,
-            alt: 'Atelier Botanica brush stroke identity preview',
+            alt: 'Chroma vibrant social media and brand campaign preview',
           },
-          tags: [rich('Typography'), rich('Packaging'), rich('Illustration')],
+          tags: [
+            rich('Social Media'),
+            rich('Web Design', 'syne'),
+            rich('Branding'),
+          ],
           primaryLinkLabel: rich('Read Story'),
           primaryLinkUrl: '#contact',
           secondaryLinkLabel: rich('Gallery'),
           secondaryLinkUrl: '#work',
         },
       ],
-      skillsEyebrow: rich('Studio Toolkit', 'handwritten'),
-      skillsHeading: rich('Tools &amp; Creative Disciplines'),
+      skillsEyebrow: rich('STUDIO TOOLKIT', 'pixel'),
+      skillsHeading: rich(
+        '<span data-font="syne">CREATIVE</span> <span data-font="instrument" data-accent="green"><i>Toolkit</i></span> <span data-font="pixel" data-accent="amber">&amp; CRAFT</span>'
+      ),
       skillGroups: [
         {
           id: 'c-skill-1',
-          heading: rich('Visual &amp; Brand Craft'),
+          heading: rich('Graphic, Poster &amp; Brand Craft'),
           items: [
-            rich('Art Direction &amp; Visual Identity'),
-            rich('Digital Illustration (Pen &amp; Brush)'),
-            rich('Editorial Layout &amp; Typography'),
-            rich('Color Systems &amp; Storyboarding'),
+            rich('Poster Design &amp; Experimental Typography'),
+            rich('Social Media Campaigns &amp; Art Direction'),
+            rich('Digital Illustration (Pen, Brush &amp; Vector)'),
+            rich('Website UI Design &amp; Visual Systems'),
           ],
         },
         {
           id: 'c-skill-2',
-          heading: rich('Interactive &amp; Motion'),
+          heading: rich('Motion, Animation &amp; 3D'),
           items: [
-            rich('3D Pixel / Voxel Modeling'),
-            rich('Figma Prototyping &amp; Design Systems'),
-            rich('Three.js Creative Web Experiences'),
-            rich('2D/3D Motion Graphics'),
+            rich('Motion Graphics &amp; Kinetic Type Reels'),
+            rich('2D Animation &amp; Storyboarding'),
+            rich('3D Pixel / Voxel Modeling &amp; Three.js'),
+            rich('Figma Prototyping &amp; Interactive Web'),
           ],
         },
       ],
-      aboutEyebrow: rich('Behind the Sketchbook', 'handwritten'),
-      aboutHeading: rich('A designer who sketches with <i>warmth</i> and ships interactive craft.'),
+      aboutEyebrow: rich('BEHIND THE STUDIO', 'pixel'),
+      aboutHeading: rich(
+        '<span data-font="bricolage">A designer who mixes</span> <span data-font="instrument" data-accent="green"><i>bold type</i></span><span data-font="bricolage">,</span> <span data-font="handwritten" data-accent="pink">vibrant color</span> <span data-font="bricolage">&amp;</span> <span data-font="pixel" data-accent="blue">3D worlds.</span>'
+      ),
       aboutParagraphOne: rich(
-        'My creative practice starts with pen, brush, and thumbnail compositions—finding the silhouette and color chord that give a project unmistakable personality.'
+        'My creative work thrives on contrast: clean white space loaded with punchy multi-font headlines, saturated emerald &amp; cobalt color hits, and playful pen-and-brush personality.'
       ),
       aboutParagraphTwo: rich(
-        'Because I also work across engineering, I carry concepts all the way into living, interactive web surfaces without losing a single detail in translation.'
+        'Because I also engineer software, every visual concept I design can jump straight off the artboard into a living, interactive web experience without losing its spark.'
       ),
       portraitImage: {
         src: ARTWORK_PRESETS.creativePortrait,
-        alt: 'Pixel art studio portrait in Creative mode',
+        alt: 'Vibrant pixel art studio portrait in Creative mode',
       },
-      portraitCaption: rich('Daylight Desk — Pen tablet, warm coffee &amp; color studies', 'handwritten'),
+      portraitCaption: rich(
+        'Daylight Desk — Mixed fonts, vibrant inks &amp; live canvas studies',
+        'handwritten'
+      ),
     },
     it: {
       badge: rich('IT &amp; ENGINEERING // SYSTEMS, CLOUD &amp; CODE', 'mono'),
@@ -197,7 +231,7 @@ export const DEFAULT_PORTFOLIO: PortfolioDocument = {
           primaryLinkLabel: rich('Architecture Notes'),
           primaryLinkUrl: '#contact',
           secondaryLinkLabel: rich('Source Repo'),
-          secondaryLinkUrl: 'https://github.com',
+          secondaryLinkUrl: 'https://github.com/Made-Aditya',
         },
         {
           id: 'it-2',
@@ -218,7 +252,7 @@ export const DEFAULT_PORTFOLIO: PortfolioDocument = {
           primaryLinkLabel: rich('Live Overview'),
           primaryLinkUrl: '#contact',
           secondaryLinkLabel: rich('GitHub'),
-          secondaryLinkUrl: 'https://github.com',
+          secondaryLinkUrl: 'https://github.com/Made-Aditya',
         },
         {
           id: 'it-3',

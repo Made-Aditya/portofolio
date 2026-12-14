@@ -1,53 +1,63 @@
 @property --bg-canvas {
   syntax: '<color>';
   inherits: true;
-  initial-value: #f5e6cb;
+  initial-value: #fafbf7;
 }
 
 @property --bg-canvas-alt {
   syntax: '<color>';
   inherits: true;
-  initial-value: #ead5b0;
+  initial-value: #eef5ea;
 }
 
 @property --ink-primary {
   syntax: '<color>';
   inherits: true;
-  initial-value: #221712;
+  initial-value: #111513;
 }
 
 @property --ink-secondary {
   syntax: '<color>';
   inherits: true;
-  initial-value: #543e32;
+  initial-value: #404b44;
 }
 
 @property --accent-primary {
   syntax: '<color>';
   inherits: true;
-  initial-value: #e04d36;
+  initial-value: #16c768;
+}
+
+@property --accent-ink {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #0b7a45;
 }
 
 @property --accent-on-primary {
   syntax: '<color>';
   inherits: true;
-  initial-value: #fff9f2;
+  initial-value: #062113;
 }
 
 @property --accent-secondary {
   syntax: '<color>';
   inherits: true;
-  initial-value: #1d5ce5;
+  initial-value: #2563eb;
 }
 
 @property --accent-tertiary {
   syntax: '<color>';
   inherits: true;
-  initial-value: #15857a;
+  initial-value: #ec4899;
 }
 
 :root {
-  /* Curated Font Families */
+  /* Curated Font Families (Multi-font Zine + Tech Palette) */
+  --font-syne: 'Syne', system-ui, sans-serif;
+  --font-bricolage: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-poster: 'Archivo Black', Impact, sans-serif;
+  --font-instrument: 'Instrument Serif', Georgia, serif;
   --font-editorial: 'Fraunces', Georgia, serif;
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --font-display-geo: 'Space Grotesk', system-ui, sans-serif;
@@ -63,33 +73,48 @@
 
 :root,
 html[data-mode='creative'] {
-  --bg-canvas: #f5e6cb;
-  --bg-canvas-alt: #ead4ae;
-  --ink-primary: #221712;
-  --ink-secondary: #543e32;
-  --ink-muted: #755949;
-  --accent-primary: #e04d36;
-  --accent-on-primary: #fff9f2;
-  --accent-secondary: #1d5ce5;
-  --accent-tertiary: #15857a;
-  --accent-highlight: #e59a18;
+  /* Bright Gallery White + Vibrant Studio Green & Zine Pops */
+  --bg-canvas: #fafbf7;
+  --bg-canvas-alt: #eef5ea;
+  --ink-primary: #111513;
+  --ink-secondary: #404b44;
+  --ink-muted: #5d6961;
 
-  --glass-bg: rgba(255, 250, 241, 0.74);
-  --glass-bg-strong: rgba(255, 251, 244, 0.9);
-  --glass-border: rgba(34, 23, 18, 0.16);
-  --glass-highlight: rgba(255, 255, 255, 0.65);
-  --glass-shadow: 0 20px 48px -16px rgba(68, 41, 18, 0.16),
-    0 2px 0 0 rgba(34, 23, 18, 0.08);
+  --accent-primary: #16c768;
+  --accent-ink: #0a7a44;
+  --accent-on-primary: #062113;
+  --accent-secondary: #2563eb;
+  --accent-tertiary: #ec4899;
+  --accent-highlight: #f59e0b;
 
-  --tag-bg: rgba(224, 77, 54, 0.11);
-  --tag-border: rgba(224, 77, 54, 0.28);
-  --tag-ink: #9e2b19;
+  /* Vibrant inline text highlight tokens (WCAG AA on light base) */
+  --pop-green: #0a8248;
+  --pop-green-bg: rgba(22, 199, 104, 0.16);
+  --pop-blue: #1d4ed8;
+  --pop-blue-bg: rgba(37, 99, 235, 0.12);
+  --pop-pink: #be185d;
+  --pop-pink-bg: rgba(236, 72, 153, 0.14);
+  --pop-amber: #b45309;
+  --pop-amber-bg: rgba(245, 158, 11, 0.18);
+  --pop-coral: #c2410c;
+  --pop-coral-bg: rgba(255, 92, 53, 0.15);
 
-  --surface-radius: 1.35rem;
+  --glass-bg: rgba(255, 255, 255, 0.8);
+  --glass-bg-strong: rgba(255, 255, 255, 0.93);
+  --glass-border: rgba(17, 21, 19, 0.14);
+  --glass-highlight: rgba(255, 255, 255, 0.9);
+  --glass-shadow: 0 20px 44px -18px rgba(17, 36, 24, 0.13),
+    0 2px 0 0 rgba(17, 21, 19, 0.06);
+
+  --tag-bg: rgba(22, 199, 104, 0.14);
+  --tag-border: rgba(10, 122, 68, 0.3);
+  --tag-ink: #075e34;
+
+  --surface-radius: 1.25rem;
   --pill-radius: 9999px;
-  --font-heading-active: var(--font-editorial);
+  --font-heading-active: var(--font-bricolage);
   --font-body-active: var(--font-sans);
-  --focus-ring: #1d5ce5;
+  --focus-ring: #1d4ed8;
   color-scheme: light;
 }
 
@@ -99,11 +124,25 @@ html[data-mode='it'] {
   --ink-primary: #eaf2ff;
   --ink-secondary: #9bb0d1;
   --ink-muted: #6f86ab;
+
   --accent-primary: #38bdf8;
+  --accent-ink: #7dd3fc;
   --accent-on-primary: #061121;
   --accent-secondary: #6366f1;
   --accent-tertiary: #22d3ee;
   --accent-highlight: #818cf8;
+
+  /* Vibrant inline text tokens tuned for dark blue-black contrast */
+  --pop-green: #4ade80;
+  --pop-green-bg: rgba(74, 222, 128, 0.14);
+  --pop-blue: #38bdf8;
+  --pop-blue-bg: rgba(56, 189, 248, 0.14);
+  --pop-pink: #f472b6;
+  --pop-pink-bg: rgba(244, 114, 182, 0.14);
+  --pop-amber: #fbbf24;
+  --pop-amber-bg: rgba(251, 191, 36, 0.14);
+  --pop-coral: #fb923c;
+  --pop-coral-bg: rgba(251, 146, 60, 0.14);
 
   --glass-bg: rgba(10, 18, 35, 0.76);
   --glass-bg-strong: rgba(9, 16, 32, 0.92);

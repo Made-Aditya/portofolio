@@ -5,6 +5,7 @@ import { useModeStore } from '../store/useModeStore';
 import type { ProjectItem } from '../types/portfolio';
 import { EditableImage } from './EditableImage';
 import { EditableText } from './EditableText';
+import { ModeBurstBadge } from './ModeBurstBadge';
 
 export function ProjectsSection() {
   const mode = useModeStore((s) => s.mode);
@@ -34,21 +35,25 @@ export function ProjectsSection() {
       className="relative z-10 mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-10 lg:py-24"
     >
       <div className="glass-panel mb-10 p-6 sm:p-8">
-        <EditableText
-          field={active.projectsEyebrow}
-          as="p"
-          className="text-sm font-semibold"
-          style={{ color: 'var(--accent-primary)' }}
-        />
+        <div className="flex items-center gap-2.5">
+          <ModeBurstBadge tone="secondary" />
+          <EditableText
+            field={active.projectsEyebrow}
+            as="p"
+            className="text-sm font-semibold tracking-wide"
+            style={{ color: 'var(--accent-ink)' }}
+          />
+        </div>
         <EditableText
           field={active.projectsHeading}
           as="h2"
-          className="heading-theme mt-1.5 text-2xl font-bold sm:text-3xl lg:text-4xl"
+          className="heading-theme mt-2.5 text-2xl leading-[1.15] font-bold sm:text-3xl lg:text-4xl"
         />
+        <div className="editorial-rule my-4" aria-hidden="true" />
         <EditableText
           field={active.projectsIntro}
           as="p"
-          className="mt-3 max-w-2xl text-base leading-relaxed"
+          className="max-w-2xl text-base leading-relaxed"
           style={{ color: 'var(--ink-secondary)' }}
         />
       </div>
@@ -145,7 +150,7 @@ export function ProjectsSection() {
                     <a
                       href={project.primaryLinkUrl}
                       className="inline-flex items-center gap-1 text-xs font-semibold underline-offset-4 hover:underline"
-                      style={{ color: 'var(--accent-primary)' }}
+                      style={{ color: 'var(--accent-ink)' }}
                     >
                       <EditableText field={project.primaryLinkLabel} />
                       <ExternalLink className="h-3 w-3" aria-hidden="true" />
@@ -175,7 +180,7 @@ export function ProjectsSection() {
               <div>
                 <div
                   className="text-xs font-semibold"
-                  style={{ color: 'var(--accent-primary)' }}
+                  style={{ color: 'var(--accent-ink)' }}
                 >
                   <EditableText field={selectedProject.category} /> ·{' '}
                   <EditableText field={selectedProject.year} />

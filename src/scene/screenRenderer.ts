@@ -65,73 +65,84 @@ export function createScreenBuffers(): ScreenBuffers {
 }
 
 function drawCreativeMonitor(ctx: CanvasRenderingContext2D, time: number): void {
-  // Warm parchment art studio app
-  ctx.fillStyle = '#F5E6CB';
+  // Crisp gallery-white graphic design studio app
+  ctx.fillStyle = '#FAFBF7';
   ctx.fillRect(0, 0, 128, 80);
 
-  // Top studio bar
-  ctx.fillStyle = '#221712';
+  // Bold editorial black top app bar with vibrant zine dots
+  ctx.fillStyle = '#111513';
   ctx.fillRect(0, 0, 128, 10);
-  ctx.fillStyle = '#E04D36';
+  ctx.fillStyle = '#16C768';
   ctx.fillRect(4, 3, 4, 4);
-  ctx.fillStyle = '#E59A18';
+  ctx.fillStyle = '#2563EB';
   ctx.fillRect(10, 3, 4, 4);
-  ctx.fillStyle = '#15857A';
+  ctx.fillStyle = '#EC4899';
   ctx.fillRect(16, 3, 4, 4);
+  ctx.fillStyle = '#F59E0B';
+  ctx.fillRect(22, 3, 4, 4);
 
-  // Left brush/pen toolbar
-  ctx.fillStyle = '#EAD4AE';
+  // Left brush/type toolbar
+  ctx.fillStyle = '#EEF5EA';
   ctx.fillRect(0, 10, 16, 70);
-  const tools = ['#E04D36', '#1D5CE5', '#E59A18', '#15857A', '#221712'];
+  const tools = ['#16C768', '#2563EB', '#EC4899', '#F59E0B', '#111513'];
   for (let i = 0; i < tools.length; i++) {
     ctx.fillStyle = tools[i];
     ctx.fillRect(4, 15 + i * 10, 8, 7);
   }
 
-  // Artboard paper
-  ctx.fillStyle = '#FFF9F0';
+  // Pure white poster artboard with crisp black frame
+  ctx.fillStyle = '#111513';
+  ctx.fillRect(19, 13, 84, 62);
+  ctx.fillStyle = '#FFFFFF';
   ctx.fillRect(20, 14, 82, 60);
 
-  // Sun & sky wash inside artboard
-  ctx.fillStyle = '#FCE8C5';
-  ctx.fillRect(22, 16, 78, 30);
-  const sunY = 27 + Math.round(Math.sin(time * 1.4) * 2);
-  ctx.fillStyle = '#E59A18';
-  ctx.fillRect(72, sunY - 6, 14, 14);
+  // Poster top mixed-font typography pixel blocks (homage to reference header)
+  ctx.fillStyle = '#111513';
+  ctx.fillRect(24, 18, 12, 8);
+  ctx.fillStyle = '#16C768';
+  ctx.fillRect(39, 18, 14, 8);
+  ctx.fillStyle = '#2563EB';
+  ctx.fillRect(56, 18, 11, 8);
+  ctx.fillStyle = '#EC4899';
+  ctx.fillRect(70, 18, 14, 8);
+  ctx.fillStyle = '#111513';
+  ctx.fillRect(87, 18, 11, 8);
 
-  // Stylized cobalt & vermilion mountain/brush shapes
-  ctx.fillStyle = '#1D5CE5';
-  ctx.fillRect(22, 42, 78, 16);
-  ctx.fillRect(30, 36, 26, 8);
-  ctx.fillRect(38, 31, 12, 6);
+  // Vibrant emerald orb + layered geometric poster hills
+  const orbY = 38 + Math.round(Math.sin(time * 1.6) * 2);
+  ctx.fillStyle = '#16C768';
+  ctx.fillRect(74, orbY - 7, 16, 16);
+  ctx.fillStyle = '#F59E0B';
+  ctx.fillRect(26, 33, 14, 10);
 
-  ctx.fillStyle = '#E04D36';
-  ctx.fillRect(22, 52, 78, 20);
-  ctx.fillRect(54, 45, 34, 9);
-  ctx.fillRect(62, 40, 18, 6);
+  ctx.fillStyle = '#2563EB';
+  ctx.fillRect(22, 48, 78, 12);
+  ctx.fillRect(32, 42, 24, 7);
 
-  // Animated brush stroke & pixel stylus nib
-  const nibX = 48 + Math.round(Math.cos(time * 2.1) * 18);
-  const nibY = 36 + Math.round(Math.sin(time * 2.8) * 10);
-  ctx.fillStyle = '#15857A';
-  ctx.fillRect(32, 34, Math.max(8, nibX - 28), 3);
+  ctx.fillStyle = '#EC4899';
+  ctx.fillRect(22, 57, 78, 15);
+  ctx.fillRect(56, 51, 32, 8);
 
-  // Stylus cursor
-  ctx.fillStyle = '#221712';
+  // Animated green vector stroke & pixel stylus cursor
+  const nibX = 48 + Math.round(Math.cos(time * 2.2) * 18);
+  const nibY = 41 + Math.round(Math.sin(time * 2.9) * 9);
+  ctx.fillStyle = '#111513';
+  ctx.fillRect(30, 39, Math.max(8, nibX - 26), 2);
+  ctx.fillStyle = '#111513';
   ctx.fillRect(nibX, nibY, 3, 3);
-  ctx.fillStyle = '#E04D36';
+  ctx.fillStyle = '#16C768';
   ctx.fillRect(nibX + 2, nibY - 4, 4, 4);
 
-  // Right layer & palette inspector
-  ctx.fillStyle = '#EAD4AE';
+  // Right vibrant swatch inspector
+  ctx.fillStyle = '#EEF5EA';
   ctx.fillRect(105, 10, 23, 70);
-  ctx.fillStyle = '#E04D36';
+  ctx.fillStyle = '#16C768';
   ctx.fillRect(109, 16, 15, 10);
-  ctx.fillStyle = '#1D5CE5';
+  ctx.fillStyle = '#2563EB';
   ctx.fillRect(109, 29, 15, 10);
-  ctx.fillStyle = '#E59A18';
+  ctx.fillStyle = '#EC4899';
   ctx.fillRect(109, 42, 15, 10);
-  ctx.fillStyle = '#15857A';
+  ctx.fillStyle = '#F59E0B';
   ctx.fillRect(109, 55, 15, 10);
 }
 
@@ -223,22 +234,24 @@ function drawItMonitor(ctx: CanvasRenderingContext2D, time: number): void {
 }
 
 function drawCreativeLaptop(ctx: CanvasRenderingContext2D, time: number): void {
-  ctx.fillStyle = '#FFF7E8';
+  ctx.fillStyle = '#FFFFFF';
   ctx.fillRect(0, 0, 96, 64);
-  ctx.fillStyle = '#E04D36';
-  ctx.fillRect(0, 0, 96, 8);
+  ctx.fillStyle = '#16C768';
+  ctx.fillRect(0, 0, 96, 9);
 
-  // Moodboard swatches
-  const swatches = ['#E04D36', '#1D5CE5', '#E59A18', '#15857A'];
+  // Vibrant font & color moodboard tiles
+  const swatches = ['#16C768', '#2563EB', '#EC4899', '#F59E0B'];
   for (let i = 0; i < 4; i++) {
     ctx.fillStyle = swatches[i];
-    const lift = i === Math.floor(time * 1.8) % 4 ? -2 : 0;
+    const lift = i === Math.floor(time * 1.9) % 4 ? -2 : 0;
     ctx.fillRect(7 + i * 21, 16 + lift, 17, 22);
   }
-  ctx.fillStyle = '#221712';
-  ctx.fillRect(8, 45, 54, 4);
-  ctx.fillStyle = '#755949';
-  ctx.fillRect(8, 52, 38, 3);
+  ctx.fillStyle = '#111513';
+  ctx.fillRect(8, 45, 58, 4);
+  ctx.fillStyle = '#2563EB';
+  ctx.fillRect(8, 52, 34, 3);
+  ctx.fillStyle = '#EC4899';
+  ctx.fillRect(46, 52, 22, 3);
 }
 
 function drawItLaptop(ctx: CanvasRenderingContext2D, time: number): void {

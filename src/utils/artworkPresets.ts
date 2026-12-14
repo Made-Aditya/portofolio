@@ -5,54 +5,59 @@ function svgDataUri(svg: string): string {
 export const ARTWORK_PRESETS = {
   creativeEditorial: svgDataUri(`
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
-      <rect width="800" height="600" fill="#F5E6CB"/>
-      <circle cx="610" cy="150" r="110" fill="#E59A18" opacity="0.88"/>
-      <path d="M80 470 Q240 240 430 370 T740 250 L740 600 L80 600 Z" fill="#1D5CE5" opacity="0.9"/>
-      <path d="M0 510 Q220 350 470 460 T800 390 L800 600 L0 600 Z" fill="#E04D36"/>
-      <path d="M130 160 C210 90, 320 220, 410 130" stroke="#221712" stroke-width="12" stroke-linecap="round" fill="none"/>
-      <rect x="92" y="88" width="210" height="140" rx="14" fill="#FFF9F0" stroke="#221712" stroke-width="5"/>
-      <circle cx="145" cy="145" r="24" fill="#E04D36"/>
-      <rect x="185" y="126" width="84" height="14" rx="7" fill="#221712"/>
-      <rect x="185" y="152" width="60" height="12" rx="6" fill="#15857A"/>
+      <rect width="800" height="600" fill="#FAFBF7"/>
+      <rect x="44" y="42" width="712" height="516" rx="22" fill="#FFFFFF" stroke="#111513" stroke-width="5"/>
+      <circle cx="600" cy="175" r="102" fill="#16C768"/>
+      <path d="M88 475 Q245 250 435 375 T712 245 L712 520 L88 520 Z" fill="#2563EB" opacity="0.94"/>
+      <path d="M88 505 Q280 355 495 450 T712 395 L712 520 L88 520 Z" fill="#EC4899"/>
+      <rect x="96" y="88" width="236" height="146" rx="16" fill="#FAFBF7" stroke="#111513" stroke-width="5"/>
+      <circle cx="152" cy="148" r="28" fill="#F59E0B"/>
+      <rect x="196" y="128" width="104" height="16" rx="8" fill="#111513"/>
+      <rect x="196" y="156" width="76" height="14" rx="7" fill="#16C768"/>
+      <path d="M120 325 C220 235, 340 365, 445 250" stroke="#111513" stroke-width="11" stroke-linecap="round" fill="none"/>
     </svg>
   `),
   creativePixelWorld: svgDataUri(`
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" shape-rendering="crispEdges">
-      <rect width="800" height="600" fill="#F3DFC1"/>
-      <rect x="80" y="70" width="640" height="460" fill="#FFF8EC" stroke="#221712" stroke-width="8"/>
-      <rect x="80" y="70" width="640" height="48" fill="#E04D36"/>
-      <rect x="104" y="86" width="16" height="16" fill="#FFF8EC"/>
-      <rect x="132" y="86" width="16" height="16" fill="#E59A18"/>
-      <rect x="160" y="86" width="16" height="16" fill="#15857A"/>
-      <rect x="220" y="190" width="120" height="120" fill="#1D5CE5"/>
-      <rect x="340" y="150" width="120" height="160" fill="#E59A18"/>
-      <rect x="460" y="220" width="120" height="90" fill="#15857A"/>
-      <rect x="180" y="310" width="440" height="40" fill="#221712"/>
-      <rect x="260" y="390" width="280" height="24" fill="#E04D36"/>
-      <rect x="310" y="432" width="180" height="18" fill="#543E32"/>
+      <rect width="800" height="600" fill="#EEF5EA"/>
+      <rect x="76" y="64" width="648" height="472" fill="#FFFFFF" stroke="#111513" stroke-width="8"/>
+      <rect x="76" y="64" width="648" height="50" fill="#16C768"/>
+      <rect x="104" y="81" width="16" height="16" fill="#FFFFFF"/>
+      <rect x="132" y="81" width="16" height="16" fill="#F59E0B"/>
+      <rect x="160" y="81" width="16" height="16" fill="#EC4899"/>
+      <rect x="210" y="190" width="124" height="124" fill="#2563EB"/>
+      <rect x="334" y="146" width="128" height="168" fill="#16C768"/>
+      <rect x="462" y="214" width="124" height="100" fill="#EC4899"/>
+      <rect x="176" y="314" width="448" height="38" fill="#111513"/>
+      <rect x="248" y="390" width="304" height="24" fill="#F59E0B"/>
+      <rect x="304" y="432" width="192" height="18" fill="#2563EB"/>
     </svg>
   `),
   creativeBrushIdentity: svgDataUri(`
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
-      <rect width="800" height="600" fill="#EFE0C4"/>
-      <rect x="70" y="65" width="660" height="470" rx="28" fill="#FFFDF8" stroke="#221712" stroke-width="4"/>
-      <path d="M150 350 C230 160, 410 150, 510 310 C575 415, 650 260, 670 190" stroke="#E04D36" stroke-width="44" stroke-linecap="round" fill="none"/>
-      <path d="M170 420 C300 320, 460 470, 640 340" stroke="#15857A" stroke-width="26" stroke-linecap="round" fill="none"/>
-      <circle cx="240" cy="195" r="46" fill="#E59A18"/>
-      <circle cx="565" cy="425" r="34" fill="#1D5CE5"/>
+      <rect width="800" height="600" fill="#FFFFFF"/>
+      <rect x="54" y="54" width="692" height="492" rx="28" fill="#FAFBF7" stroke="#111513" stroke-width="5"/>
+      <path d="M136 356 C224 150, 412 146, 514 316 C580 422, 650 258, 672 184" stroke="#16C768" stroke-width="46" stroke-linecap="round" fill="none"/>
+      <path d="M164 426 C298 318, 458 478, 646 340" stroke="#2563EB" stroke-width="28" stroke-linecap="round" fill="none"/>
+      <circle cx="234" cy="190" r="46" fill="#F59E0B"/>
+      <circle cx="578" cy="432" r="38" fill="#EC4899"/>
+      <circle cx="404" cy="162" r="20" fill="#111513"/>
     </svg>
   `),
   creativePortrait: svgDataUri(`
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" shape-rendering="crispEdges">
-      <rect width="600" height="600" fill="#F5E6CB"/>
-      <rect x="60" y="60" width="480" height="480" fill="#EAD5B0" stroke="#221712" stroke-width="8"/>
-      <rect x="210" y="150" width="180" height="50" fill="#221712"/>
+      <rect width="600" height="600" fill="#FAFBF7"/>
+      <rect x="54" y="54" width="492" height="492" fill="#EEF5EA" stroke="#111513" stroke-width="8"/>
+      <rect x="88" y="88" width="48" height="48" fill="#16C768"/>
+      <rect x="464" y="88" width="48" height="48" fill="#EC4899"/>
+      <rect x="210" y="150" width="180" height="50" fill="#111513"/>
       <rect x="190" y="200" width="220" height="160" fill="#F2C29B"/>
-      <rect x="235" y="250" width="32" height="32" fill="#221712"/>
-      <rect x="333" y="250" width="32" height="32" fill="#221712"/>
-      <rect x="270" y="315" width="60" height="16" fill="#E04D36"/>
-      <rect x="150" y="360" width="300" height="180" fill="#E04D36"/>
-      <rect x="230" y="360" width="140" height="180" fill="#FFF8EC"/>
+      <rect x="235" y="250" width="32" height="32" fill="#111513"/>
+      <rect x="333" y="250" width="32" height="32" fill="#111513"/>
+      <rect x="270" y="315" width="60" height="16" fill="#EC4899"/>
+      <rect x="150" y="360" width="300" height="180" fill="#16C768"/>
+      <rect x="230" y="360" width="140" height="180" fill="#FFFFFF"/>
+      <rect x="260" y="405" width="80" height="22" fill="#2563EB"/>
     </svg>
   `),
   itCloudMesh: svgDataUri(`

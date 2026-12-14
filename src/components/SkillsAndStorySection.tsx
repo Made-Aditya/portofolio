@@ -3,6 +3,7 @@ import { useContentStore } from '../store/useContentStore';
 import { useModeStore } from '../store/useModeStore';
 import { EditableImage } from './EditableImage';
 import { EditableText } from './EditableText';
+import { ModeBurstBadge } from './ModeBurstBadge';
 
 export function SkillsAndStorySection() {
   const mode = useModeStore((s) => s.mode);
@@ -15,17 +16,21 @@ export function SkillsAndStorySection() {
     >
       {/* Capabilities / Toolkit */}
       <div className="glass-panel p-6 sm:p-8 lg:p-10">
-        <EditableText
-          field={active.skillsEyebrow}
-          as="p"
-          className="text-sm font-semibold"
-          style={{ color: 'var(--accent-primary)' }}
-        />
+        <div className="flex items-center gap-2.5">
+          <ModeBurstBadge tone="highlight" />
+          <EditableText
+            field={active.skillsEyebrow}
+            as="p"
+            className="text-sm font-semibold tracking-wide"
+            style={{ color: 'var(--accent-ink)' }}
+          />
+        </div>
         <EditableText
           field={active.skillsHeading}
           as="h2"
-          className="heading-theme mt-1.5 text-2xl font-bold sm:text-3xl"
+          className="heading-theme mt-2 text-2xl leading-[1.15] font-bold sm:text-3xl"
         />
+        <div className="editorial-rule mt-4" aria-hidden="true" />
 
         <div className="mt-8 grid gap-6 md:grid-cols-2">
           {active.skillGroups.map((group) => (
@@ -44,7 +49,7 @@ export function SkillsAndStorySection() {
                   <li key={idx} className="flex items-start gap-2.5 text-sm">
                     <CheckCircle2
                       className="mt-0.5 h-4 w-4 shrink-0"
-                      style={{ color: 'var(--accent-primary)' }}
+                      style={{ color: 'var(--accent-ink)' }}
                       aria-hidden="true"
                     />
                     <EditableText field={item} />
@@ -62,17 +67,21 @@ export function SkillsAndStorySection() {
         className="grid items-center gap-8 lg:grid-cols-12"
       >
         <div className="glass-panel p-6 sm:p-8 lg:col-span-7 lg:p-10">
-          <EditableText
-            field={active.aboutEyebrow}
-            as="p"
-            className="text-sm font-semibold"
-            style={{ color: 'var(--accent-primary)' }}
-          />
+          <div className="flex items-center gap-2.5">
+            <ModeBurstBadge tone="tertiary" />
+            <EditableText
+              field={active.aboutEyebrow}
+              as="p"
+              className="text-sm font-semibold tracking-wide"
+              style={{ color: 'var(--accent-ink)' }}
+            />
+          </div>
           <EditableText
             field={active.aboutHeading}
             as="h2"
-            className="heading-theme mt-1.5 text-2xl font-bold sm:text-3xl"
+            className="heading-theme mt-2 text-2xl leading-[1.18] font-bold sm:text-3xl"
           />
+          <div className="editorial-rule my-4" aria-hidden="true" />
           <EditableText
             field={active.aboutParagraphOne}
             as="p"

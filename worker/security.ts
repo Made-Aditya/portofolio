@@ -160,6 +160,10 @@ export async function verifyAdminSession(
 
 export function sanitizeServerRichHtml(input: string): string {
   const allowedFonts = new Set([
+    'syne',
+    'bricolage',
+    'poster',
+    'instrument',
     'editorial',
     'sans',
     'display',
@@ -167,6 +171,8 @@ export function sanitizeServerRichHtml(input: string): string {
     'pixel',
     'handwritten',
   ]);
+  const allowedAccents = new Set(['green', 'blue', 'pink', 'amber', 'coral']);
+
   return input.replace(
     /<\/?([a-zA-Z0-9]+)(\s[^>]*)?\/?>/g,
     (fullTag, rawName: string, rawAttrs?: string) => {
@@ -178,11 +184,16 @@ export function sanitizeServerRichHtml(input: string): string {
       if (name === 'u') return closing ? '</u>' : '<u>';
       if (name === 'span') {
         if (closing) return '</span>';
-        const m = /data-font=["']?([a-z]+)["']?/i.exec(rawAttrs ?? '');
-        if (m && allowedFonts.has(m[1].toLowerCase())) {
-          return `<span data-font="${m[1].toLowerCase()}">`;
+        const attrs: string[] = [];
+        const fm = /data-font=["']?([a-z]+)["']?/i.exec(rawAttrs ?? '');
+        if (fm && allowedFonts.has(fm[1].toLowerCase())) {
+          attrs.push(`data-font="${fm[1].toLowerCase()}"`);
         }
-        return '<span>';
+        const am = /data-accent=["']?([a-z]+)["']?/i.exec(rawAttrs ?? '');
+        if (am && allowedAccents.has(am[1].toLowerCase())) {
+          attrs.push(`data-accent="${am[1].toLowerCase()}"`);
+        }
+        return attrs.length > 0 ? `<span ${attrs.join(' ')}>` : '<span>';
       }
       return '';
     }

@@ -10,7 +10,7 @@ import type {
 } from '../types/portfolio';
 import { isValidFontKey, sanitizeRichHtml } from '../utils/richText';
 
-const LOCAL_CMS_KEY = 'portfolio-cms-document-v1';
+const LOCAL_CMS_KEY = 'portfolio-cms-document-v2';
 
 function cloneDoc(doc: PortfolioDocument): PortfolioDocument {
   return JSON.parse(JSON.stringify(doc)) as PortfolioDocument;

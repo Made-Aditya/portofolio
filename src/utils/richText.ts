@@ -1,7 +1,11 @@
-import type { FontKey } from '../types/portfolio';
+import type { AccentKey, FontKey } from '../types/portfolio';
 
 const VALID_FONTS = new Set<FontKey>([
   'inherit',
+  'syne',
+  'bricolage',
+  'poster',
+  'instrument',
   'editorial',
   'sans',
   'display',
@@ -10,12 +14,33 @@ const VALID_FONTS = new Set<FontKey>([
   'handwritten',
 ]);
 
+const VALID_ACCENTS = new Set<AccentKey>([
+  'none',
+  'green',
+  'blue',
+  'pink',
+  'amber',
+  'coral',
+]);
+
 export function isValidFontKey(value: unknown): value is FontKey {
   return typeof value === 'string' && VALID_FONTS.has(value as FontKey);
 }
 
+export function isValidAccentKey(value: unknown): value is AccentKey {
+  return typeof value === 'string' && VALID_ACCENTS.has(value as AccentKey);
+}
+
 export function fontKeyToCssFamily(font: FontKey): string | undefined {
   switch (font) {
+    case 'syne':
+      return 'var(--font-syne)';
+    case 'bricolage':
+      return 'var(--font-bricolage)';
+    case 'poster':
+      return 'var(--font-poster)';
+    case 'instrument':
+      return 'var(--font-instrument)';
     case 'editorial':
       return 'var(--font-editorial)';
     case 'sans':
@@ -34,6 +59,23 @@ export function fontKeyToCssFamily(font: FontKey): string | undefined {
   }
 }
 
+export function accentKeyToClassName(accent?: AccentKey): string | undefined {
+  switch (accent) {
+    case 'green':
+      return 'rt-accent-green';
+    case 'blue':
+      return 'rt-accent-blue';
+    case 'pink':
+      return 'rt-accent-pink';
+    case 'amber':
+      return 'rt-accent-amber';
+    case 'coral':
+      return 'rt-accent-coral';
+    default:
+      return undefined;
+  }
+}
+
 export interface RichNodeText {
   type: 'text';
   text: string;
@@ -46,6 +88,7 @@ export interface RichNodeBreak {
 export interface RichNodeElement {
   type: 'b' | 'i' | 'u' | 'span';
   font?: FontKey;
+  accent?: AccentKey;
   children: RichAstNode[];
 }
 
@@ -72,7 +115,7 @@ export function escapeHtml(raw: string): string {
 
 /**
  * Pure, deterministic HTML tokenizer & AST parser that ONLY permits:
- * <b>/<strong>, <i>/<em>, <u>, <br>, and <span data-font="...">.
+ * <b>/<strong>, <i>/<em>, <u>, <br>, and <span data-font="..." data-accent="...">.
  * Every other tag or attribute is stripped so XSS is impossible without innerHTML.
  */
 export function parseSafeRichHtml(input: string): RichAstNode[] {
@@ -136,15 +179,21 @@ export function parseSafeRichHtml(input: string): RichAstNode[] {
       }
     } else {
       let fontAttr: FontKey | undefined;
+      let accentAttr: AccentKey | undefined;
       if (normalized === 'span') {
         const fontMatch = /data-font=["']?([a-z]+)["']?/i.exec(attrs);
         if (fontMatch && isValidFontKey(fontMatch[1].toLowerCase())) {
           fontAttr = fontMatch[1].toLowerCase() as FontKey;
         }
+        const accentMatch = /data-accent=["']?([a-z]+)["']?/i.exec(attrs);
+        if (accentMatch && isValidAccentKey(accentMatch[1].toLowerCase())) {
+          accentAttr = accentMatch[1].toLowerCase() as AccentKey;
+        }
       }
       const node: RichNodeElement = {
         type: normalized,
         font: fontAttr,
+        accent: accentAttr,
         children: [],
       };
       currentList().push(node);
@@ -171,8 +220,15 @@ export function serializeRichAst(nodes: RichAstNode[]): string {
       const inner = serializeRichAst(node.children);
       if (!inner) return '';
       if (node.type === 'span') {
+        const attrs: string[] = [];
         if (node.font && node.font !== 'inherit') {
-          return `<span data-font="${node.font}">${inner}</span>`;
+          attrs.push(`data-font="${node.font}"`);
+        }
+        if (node.accent && node.accent !== 'none') {
+          attrs.push(`data-accent="${node.accent}"`);
+        }
+        if (attrs.length > 0) {
+          return `<span ${attrs.join(' ')}>${inner}</span>`;
         }
         return inner;
       }

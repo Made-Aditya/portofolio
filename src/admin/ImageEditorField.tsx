@@ -167,7 +167,7 @@ export function ImageEditorField({
       </div>
 
       {statusNote && (
-        <p className="mt-2 text-[11px]" style={{ color: 'var(--accent-primary)' }}>
+        <p className="mt-2 text-[11px]" style={{ color: 'var(--accent-ink)' }}>
           {statusNote}
         </p>
       )}

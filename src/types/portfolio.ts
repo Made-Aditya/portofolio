@@ -2,12 +2,18 @@ export type PortfolioMode = 'creative' | 'it';
 
 export type FontKey =
   | 'inherit'
+  | 'syne'
+  | 'bricolage'
+  | 'poster'
+  | 'instrument'
   | 'editorial'
   | 'sans'
   | 'display'
   | 'mono'
   | 'pixel'
   | 'handwritten';
+
+export type AccentKey = 'none' | 'green' | 'blue' | 'pink' | 'amber' | 'coral';
 
 export interface FontOption {
   key: FontKey;
@@ -24,20 +30,44 @@ export const CURATED_FONTS: readonly FontOption[] = [
     previewSample: 'Adapts with Creative / IT mode',
   },
   {
+    key: 'syne',
+    label: 'Syne (Avant-Garde Display)',
+    cssVar: 'var(--font-syne)',
+    previewSample: 'BOLD ZINE DISPLAY',
+  },
+  {
+    key: 'poster',
+    label: 'Archivo Black (Heavy Poster)',
+    cssVar: 'var(--font-poster)',
+    previewSample: 'POSTER IMPACT',
+  },
+  {
+    key: 'bricolage',
+    label: 'Bricolage Grotesque (Studio)',
+    cssVar: 'var(--font-bricolage)',
+    previewSample: 'Playful Modern Editorial',
+  },
+  {
+    key: 'instrument',
+    label: 'Instrument Serif (High-Contrast)',
+    cssVar: 'var(--font-instrument)',
+    previewSample: 'High-fashion italic flair',
+  },
+  {
     key: 'editorial',
-    label: 'Fraunces (Editorial Serif)',
+    label: 'Fraunces (Warm Serif)',
     cssVar: 'var(--font-editorial)',
     previewSample: 'Expressive Studio Craft',
   },
   {
     key: 'sans',
-    label: 'Plus Jakarta Sans (Modern UI)',
+    label: 'Plus Jakarta Sans (Clean UI)',
     cssVar: 'var(--font-sans)',
     previewSample: 'Clean Humanist Clarity',
   },
   {
     key: 'display',
-    label: 'Space Grotesk (Geometric)',
+    label: 'Space Grotesk (Tech Geometric)',
     cssVar: 'var(--font-display-geo)',
     previewSample: 'Sharp Architectural Tone',
   },
@@ -61,8 +91,17 @@ export const CURATED_FONTS: readonly FontOption[] = [
   },
 ] as const;
 
+export const ACCENT_OPTIONS: readonly { key: AccentKey; label: string }[] = [
+  { key: 'none', label: 'Default Ink' },
+  { key: 'green', label: 'Vibrant Green' },
+  { key: 'blue', label: 'Electric Blue' },
+  { key: 'pink', label: 'Hot Pink' },
+  { key: 'amber', label: 'Sunny Amber' },
+  { key: 'coral', label: 'Pop Coral' },
+] as const;
+
 export interface RichTextField {
-  /** Strictly sanitized inline HTML allowing only <b>, <i>, <u>, <br>, and <span data-font="..."> */
+  /** Strictly sanitized inline HTML allowing only <b>, <i>, <u>, <br>, and <span data-font="..." data-accent="..."> */
   html: string;
   /** Block-level font override ('inherit' uses the active mode's default typography) */
   font: FontKey;

@@ -24,12 +24,10 @@
     "traces": {
       "enabled": true,
       "head_sampling_rate": 0.1
-    },
-    "kv_namespaces": [
-      {
-        "binding": "PORTFOLIO_KV",
-        "id": "<YOUR_KV_NAMESPACE_ID>"
-      }
-    ]
+    }
   }
+  // Top-level (outside "observability") — uncomment and paste your real Cloudflare KV Namespace ID when ready:
+  // , "kv_namespaces": [
+  //   { "binding": "PORTFOLIO_KV", "id": "paste-your-real-kv-id-here" }
+  // ]
 }

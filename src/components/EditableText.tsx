@@ -2,6 +2,7 @@ import { Fragment, type CSSProperties, type ElementType, type ReactNode } from '
 import type { RichTextField } from '../types/portfolio';
 import {
   type RichAstNode,
+  accentKeyToClassName,
   fontKeyToCssFamily,
   parseSafeRichHtml,
 } from '../utils/richText';
@@ -45,9 +46,11 @@ function renderAstNodes(nodes: RichAstNode[], keyPrefix = 'rt'): ReactNode[] {
       );
     }
     const inlineFont = node.font ? fontKeyToCssFamily(node.font) : undefined;
+    const accentClass = accentKeyToClassName(node.accent);
     return (
       <span
         key={key}
+        className={accentClass}
         style={inlineFont ? { fontFamily: inlineFont } : undefined}
       >
         {children}

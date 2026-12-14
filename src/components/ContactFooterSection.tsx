@@ -1,6 +1,7 @@
 import { Mail, ExternalLink } from 'lucide-react';
 import { useContentStore } from '../store/useContentStore';
 import { EditableText } from './EditableText';
+import { ModeBurstBadge } from './ModeBurstBadge';
 
 export function ContactFooterSection() {
   const shared = useContentStore((s) => s.doc.shared);
@@ -11,17 +12,21 @@ export function ContactFooterSection() {
       className="relative z-10 mx-auto max-w-7xl px-4 pt-12 pb-16 sm:px-6 lg:px-10 lg:pt-16"
     >
       <div className="glass-panel p-7 sm:p-10 lg:p-12">
-        <EditableText
-          field={shared.contactEyebrow}
-          as="p"
-          className="text-sm font-semibold"
-          style={{ color: 'var(--accent-primary)' }}
-        />
+        <div className="flex items-center gap-2.5">
+          <ModeBurstBadge tone="primary" />
+          <EditableText
+            field={shared.contactEyebrow}
+            as="p"
+            className="text-sm font-semibold tracking-wide"
+            style={{ color: 'var(--accent-ink)' }}
+          />
+        </div>
         <EditableText
           field={shared.contactHeading}
           as="h2"
-          className="heading-theme mt-2 max-w-2xl text-2xl font-bold sm:text-4xl"
+          className="heading-theme mt-2.5 max-w-3xl text-2xl leading-[1.15] font-bold sm:text-4xl"
         />
+        <div className="editorial-rule my-4" aria-hidden="true" />
         <EditableText
           field={shared.contactSubtitle}
           as="p"

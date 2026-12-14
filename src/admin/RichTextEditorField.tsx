@@ -1,11 +1,21 @@
 import { useEffect, useRef } from 'react';
-import { Bold, Italic, Underline, RemoveFormatting, Type } from 'lucide-react';
 import {
+  Bold,
+  Italic,
+  Underline,
+  RemoveFormatting,
+  Type,
+  Palette,
+} from 'lucide-react';
+import {
+  ACCENT_OPTIONS,
   CURATED_FONTS,
+  type AccentKey,
   type FontKey,
   type RichTextField,
 } from '../types/portfolio';
 import {
+  accentKeyToClassName,
   fontKeyToCssFamily,
   sanitizeRichHtml,
   stripRichHtmlToPlainText,
@@ -61,7 +71,10 @@ export function RichTextEditorField({
       el.contains(selection.anchorNode);
 
     if (hasRangeInside) {
-      document.execCommand('removeFormat', false);
+      const range = selection.getRangeAt(0);
+      const plainSelected = range.toString();
+      range.deleteContents();
+      range.insertNode(document.createTextNode(plainSelected));
       emitHtml();
     } else {
       const plain = stripRichHtmlToPlainText(el.innerHTML);
@@ -70,8 +83,7 @@ export function RichTextEditorField({
     }
   };
 
-  const wrapSelectionWithFont = (font: FontKey) => {
-    if (font === 'inherit') return;
+  const wrapSelectionSpan = (opts: { font?: FontKey; accent?: AccentKey }) => {
     const el = editorRef.current;
     if (!el) return;
     const selection = window.getSelection();
@@ -81,17 +93,25 @@ export function RichTextEditorField({
       selection.rangeCount === 0 ||
       !el.contains(selection.anchorNode)
     ) {
-      // No text highlighted: apply to the entire block instead
-      onChange({ ...value, font });
+      if (opts.font) {
+        onChange({ ...value, font: opts.font });
+      }
       return;
     }
     const range = selection.getRangeAt(0);
     const selectedText = range.toString();
-    if (!selectedText.trim()) return;
+    if (!selectedText) return;
 
     const span = document.createElement('span');
-    span.setAttribute('data-font', font);
-    span.style.fontFamily = fontKeyToCssFamily(font) ?? 'inherit';
+    if (opts.font && opts.font !== 'inherit') {
+      span.setAttribute('data-font', opts.font);
+      span.style.fontFamily = fontKeyToCssFamily(opts.font) ?? 'inherit';
+    }
+    if (opts.accent && opts.accent !== 'none') {
+      span.setAttribute('data-accent', opts.accent);
+      const cls = accentKeyToClassName(opts.accent);
+      if (cls) span.className = cls;
+    }
     span.textContent = selectedText;
     range.deleteContents();
     range.insertNode(span);
@@ -108,7 +128,7 @@ export function RichTextEditorField({
       <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
         <span className="text-xs font-semibold tracking-wide">{label}</span>
 
-        {/* Formatting + Font Picker Toolbar */}
+        {/* Formatting, Per-Word Font, Vibrant Color & Block Font Toolbar */}
         <div className="flex flex-wrap items-center gap-1">
           <button
             type="button"
@@ -148,7 +168,7 @@ export function RichTextEditorField({
 
           <button
             type="button"
-            title="Normal (Clear Bold/Italic/Underline)"
+            title="Normal (Clear Bold/Italic/Underline/Color)"
             onMouseDown={(e) => {
               e.preventDefault();
               clearFormattingToNormal();
@@ -159,18 +179,30 @@ export function RichTextEditorField({
             Normal
           </button>
 
-          <label className="inline-flex items-center gap-1 text-[11px]">
+          {/* Highlighted Word/Letter Font Picker (multi-font zine headlines!) */}
+          <label
+            className="inline-flex items-center gap-1 text-[11px]"
+            title="Highlight word(s) first to mix fonts inside one heading, or change block font"
+          >
             <Type className="h-3.5 w-3.5 opacity-70" aria-hidden="true" />
             <select
               aria-label={`${label} font`}
               value={value.font}
               onChange={(e) => {
                 const nextFont = e.target.value as FontKey;
-                onChange({ ...value, font: nextFont });
-              }}
-              onContextMenu={(e) => {
-                e.preventDefault();
-                wrapSelectionWithFont(value.font);
+                const el = editorRef.current;
+                const sel = window.getSelection();
+                const hasSelection =
+                  el &&
+                  sel &&
+                  !sel.isCollapsed &&
+                  sel.rangeCount > 0 &&
+                  el.contains(sel.anchorNode);
+                if (hasSelection) {
+                  wrapSelectionSpan({ font: nextFont });
+                } else {
+                  onChange({ ...value, font: nextFont });
+                }
               }}
               className="btn-secondary-morph cursor-pointer px-2 py-1 text-[11px] font-medium"
             >
@@ -184,6 +216,47 @@ export function RichTextEditorField({
                   }}
                 >
                   {f.label}
+                </option>
+              ))}
+            </select>
+          </label>
+
+          {/* Vibrant Highlight Color Picker for selected word(s) */}
+          <label
+            className="inline-flex items-center gap-1 text-[11px]"
+            title="Highlight word(s) first, then pick a vibrant pop color"
+          >
+            <Palette className="h-3.5 w-3.5 opacity-70" aria-hidden="true" />
+            <select
+              aria-label={`${label} vibrant word color`}
+              value=""
+              onChange={(e) => {
+                const accent = e.target.value as AccentKey;
+                if (accent) {
+                  wrapSelectionSpan({ accent });
+                }
+              }}
+              className="btn-secondary-morph cursor-pointer px-2 py-1 text-[11px] font-medium"
+            >
+              <option
+                value=""
+                style={{
+                  backgroundColor: 'var(--bg-canvas)',
+                  color: 'var(--ink-primary)',
+                }}
+              >
+                Word Color...
+              </option>
+              {ACCENT_OPTIONS.map((a) => (
+                <option
+                  key={a.key}
+                  value={a.key}
+                  style={{
+                    backgroundColor: 'var(--bg-canvas)',
+                    color: 'var(--ink-primary)',
+                  }}
+                >
+                  {a.label}
                 </option>
               ))}
             </select>

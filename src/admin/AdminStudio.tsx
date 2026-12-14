@@ -317,7 +317,7 @@ export default function AdminStudio() {
               {authError && (
                 <p
                   className="text-xs font-semibold"
-                  style={{ color: 'var(--accent-primary)' }}
+                  style={{ color: 'var(--accent-ink)' }}
                 >
                   {authError}
                 </p>
@@ -643,7 +643,7 @@ export default function AdminStudio() {
                   type="button"
                   onClick={() => removeProject(modeKey, proj.id)}
                   className="btn-secondary-morph inline-flex cursor-pointer items-center gap-1 px-2.5 py-1.5 text-xs font-semibold"
-                  style={{ color: 'var(--accent-primary)' }}
+                  style={{ color: 'var(--accent-ink)' }}
                 >
                   <Trash2 className="h-3.5 w-3.5" /> Remove
                 </button>
@@ -911,7 +911,7 @@ export default function AdminStudio() {
           <div
             role="status"
             className="glass-panel px-4 py-2.5 text-xs font-semibold"
-            style={{ color: 'var(--accent-primary)' }}
+            style={{ color: 'var(--accent-ink)' }}
           >
             {bannerMsg}
           </div>

@@ -13,7 +13,9 @@
       --ink-primary var(--morph-duration) var(--morph-ease),
       --ink-secondary var(--morph-duration) var(--morph-ease),
       --accent-primary var(--morph-duration) var(--morph-ease),
+      --accent-ink var(--morph-duration) var(--morph-ease),
       --accent-secondary var(--morph-duration) var(--morph-ease),
+      --accent-tertiary var(--morph-duration) var(--morph-ease),
       background-color var(--morph-duration) var(--morph-ease),
       color var(--morph-duration) var(--morph-ease);
   }
@@ -35,13 +37,13 @@
 
 .heading-theme {
   font-family: var(--font-heading-active);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
 }
 
 .glass-panel {
   background: var(--glass-bg);
-  backdrop-filter: blur(18px) saturate(145%);
-  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  backdrop-filter: blur(18px) saturate(155%);
+  -webkit-backdrop-filter: blur(18px) saturate(155%);
   border: 1px solid var(--glass-border);
   box-shadow:
     inset 0 1px 0 0 var(--glass-highlight),
@@ -57,8 +59,8 @@
 
 .glass-panel-strong {
   background: var(--glass-bg-strong);
-  backdrop-filter: blur(22px) saturate(150%);
-  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
   border: 1px solid var(--glass-border);
   box-shadow:
     inset 0 1px 0 0 var(--glass-highlight),
@@ -85,7 +87,7 @@
 }
 
 .btn-primary-morph:hover {
-  filter: brightness(1.07);
+  filter: brightness(1.06);
   transform: translateY(-1px);
 }
 
@@ -120,13 +122,74 @@
     border-radius var(--morph-duration) var(--morph-ease);
 }
 
-/* Tactile Creative brush underline vs IT precision glow accent */
+/* Vibrant inline rich-text color pops (editable per word in Admin Studio) */
+.rt-accent-green,
+[data-accent='green'] {
+  color: var(--pop-green);
+}
+
+.rt-accent-blue,
+[data-accent='blue'] {
+  color: var(--pop-blue);
+}
+
+.rt-accent-pink,
+[data-accent='pink'] {
+  color: var(--pop-pink);
+}
+
+.rt-accent-amber,
+[data-accent='amber'] {
+  color: var(--pop-amber);
+}
+
+.rt-accent-coral,
+[data-accent='coral'] {
+  color: var(--pop-coral);
+}
+
+/* Live font preview inside contentEditable Admin Studio fields */
+[data-font='syne'] { font-family: var(--font-syne); }
+[data-font='bricolage'] { font-family: var(--font-bricolage); }
+[data-font='poster'] { font-family: var(--font-poster); }
+[data-font='instrument'] { font-family: var(--font-instrument); }
+[data-font='editorial'] { font-family: var(--font-editorial); }
+[data-font='sans'] { font-family: var(--font-sans); }
+[data-font='display'] { font-family: var(--font-display-geo); }
+[data-font='mono'] { font-family: var(--font-mono); }
+[data-font='pixel'] { font-family: var(--font-pixel); }
+[data-font='handwritten'] { font-family: var(--font-handwritten); }
+
+/* Subtle highlighter pill feel for Creative poster energy */
+html[data-mode='creative'] .rt-accent-green,
+html[data-mode='creative'] [data-accent='green'] {
+  background-color: var(--pop-green-bg);
+  padding: 0 0.22em;
+  border-radius: 0.28em;
+}
+
+html[data-mode='creative'] .rt-accent-pink,
+html[data-mode='creative'] [data-accent='pink'] {
+  background-color: var(--pop-pink-bg);
+  padding: 0 0.22em;
+  border-radius: 0.28em;
+}
+
+html[data-mode='creative'] .rt-accent-amber,
+html[data-mode='creative'] [data-accent='amber'] {
+  background-color: var(--pop-amber-bg);
+  padding: 0 0.22em;
+  border-radius: 0.28em;
+}
+
+/* Vibrant Creative multi-pigment ribbon vs IT precision cyan-indigo glow bar */
 html[data-mode='creative'] .mode-signature-bar {
   background: linear-gradient(
     90deg,
     var(--accent-primary) 0%,
-    var(--accent-highlight) 52%,
-    var(--accent-secondary) 100%
+    var(--accent-secondary) 36%,
+    var(--accent-tertiary) 70%,
+    var(--accent-highlight) 100%
   );
   border-radius: 999px;
 }
@@ -141,18 +204,35 @@ html[data-mode='it'] .mode-signature-bar {
   border-radius: 2px;
 }
 
+/* Crisp editorial zine divider inspired by graphic design lookbooks */
+.editorial-rule {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    var(--ink-primary) 0%,
+    var(--glass-border) 60%,
+    transparent 100%
+  );
+  opacity: 0.28;
+}
+
 /* Subtle background atmosphere wash behind the 3D scene */
 .atmosphere-backdrop {
   background:
     radial-gradient(
-      circle at 72% 34%,
-      color-mix(in srgb, var(--accent-primary) 15%, transparent),
+      circle at 74% 30%,
+      color-mix(in srgb, var(--accent-primary) 16%, transparent),
+      transparent 48%
+    ),
+    radial-gradient(
+      circle at 18% 78%,
+      color-mix(in srgb, var(--accent-secondary) 12%, transparent),
       transparent 52%
     ),
     radial-gradient(
-      circle at 22% 76%,
-      color-mix(in srgb, var(--accent-secondary) 13%, transparent),
-      transparent 54%
+      circle at 52% 8%,
+      color-mix(in srgb, var(--accent-tertiary) 9%, transparent),
+      transparent 42%
     ),
     linear-gradient(180deg, var(--bg-canvas) 0%, var(--bg-canvas-alt) 100%);
   transition: background var(--morph-duration) var(--morph-ease);
